@@ -67,7 +67,7 @@ title: Website Terms
 
     ### Contact
 
-    Questions about these terms go to the <a class="legal-mail" href="mailto:legal@thelupaxaproject.org">Lupaxa Legal Team</a>
+    Questions about these terms go to the <span class="legal-mail" data-legal-mail="legal"></span>
 
     ### Last Updated
 

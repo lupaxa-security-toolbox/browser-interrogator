@@ -169,6 +169,9 @@ extra_javascript:
   - assets/javascript/show-me.js
   - assets/javascript/sponsor.js
   - assets/javascript/counter-choice.js
+  - assets/javascript/vendor/jquery.min.js
+  - assets/javascript/vendor/jantiscrape.js
+  - assets/javascript/legal-mail.js
 
 # =============================================================================
 # Copyright (rendered by overrides/partials/copyright.html)

@@ -35,7 +35,7 @@ title: Copyright and Licensing
 
     ### Contact
 
-    Questions about copyright and licensing go to the <a class="legal-mail" href="mailto:legal@thelupaxaproject.org">Lupaxa Legal Team</a>
+    Questions about copyright and licensing go to the <span class="legal-mail" data-legal-mail="legal"></span>
 
     ### Last Updated
 

@@ -451,7 +451,7 @@
   .md-typeset .legal-notice .legal-ordinal::after,
   .md-typeset .legal-notice .privacy-control,
   .md-typeset .legal-notice .privacy-control::after,
-  .md-typeset .legal-notice a.legal-mail::after,
+  .md-typeset .legal-notice .legal-mail a::after,
   .md-typeset .grid.cards .twemoji,
   .md-typeset .grid.cards .twemoji svg,
   .md-typeset .about-introduction,

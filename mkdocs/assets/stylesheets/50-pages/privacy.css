@@ -58,7 +58,7 @@
   color: var(--md-default-fg-color);
 }
 
-.md-typeset .legal-notice a.legal-mail::after {
+.md-typeset .legal-notice .legal-mail a::after {
   content: ".";
   color: var(--md-default-fg-color);
   font-weight: 400;

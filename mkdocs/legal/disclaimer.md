@@ -32,7 +32,7 @@ title: Disclaimer
 
     ### Contact
 
-    Questions about this disclaimer go to the <a class="legal-mail" href="mailto:legal@thelupaxaproject.org">Lupaxa Legal Team</a>
+    Questions about this disclaimer go to the <span class="legal-mail" data-legal-mail="legal"></span>
 
     ### Last Updated
 

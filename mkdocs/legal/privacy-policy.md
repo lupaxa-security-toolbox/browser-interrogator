@@ -15,7 +15,7 @@ title: Privacy Policy
 
     The Lupaxa Project is an informal collective, not a company. For this website, the collective is the controller. That means it decides why the lookups, analytics, and language tools described below are used.
 
-    Privacy questions go to the <a class="legal-mail" href="mailto:compliance@thelupaxaproject.org">Lupaxa Compliance Team</a> Please use that address rather than a public GitHub issue, so the request is not posted in
+    Privacy questions go to the <span class="legal-mail" data-legal-mail="compliance"></span> Please use that address rather than a public GitHub issue, so the request is not posted in
     public.
 
     ### What This Notice Covers
@@ -139,7 +139,7 @@ title: Privacy Policy
     the analytics and the lookups. Where a right to move data to another service applies, you can ask for that too. Because the site does not keep accounts, there is often no file here to send, and the practical record
     is the one on your device or with the provider named above.
 
-    Write to the <a class="legal-mail" href="mailto:compliance@thelupaxaproject.org">Lupaxa Compliance Team</a> We will reply within one month. You can also complain to the Information Commissioner's Office. You do not
+    Write to the <span class="legal-mail" data-legal-mail="compliance"></span> We will reply within one month. You can also complain to the Information Commissioner's Office. You do not
     have to contact us before you complain.
 
     <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">Make a complaint to the ICO</a>
