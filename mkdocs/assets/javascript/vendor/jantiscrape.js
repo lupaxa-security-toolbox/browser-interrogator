@@ -21,6 +21,7 @@
     var address = "";
     var text = "";
     var mailto = settings.mailto;
+    var link;
 
     if (settings.user && settings.user.length && settings.domain && settings.domain.length) {
       address = settings.user + "@" + settings.domain;
@@ -35,9 +36,12 @@
     }
 
     if (mailto) {
-      $(element).html('<a href="mailto:' + address + '">' + text + "</a>");
+      link = $("<a>");
+      link.attr("href", "mailto:" + address);
+      link.text(text);
+      $(element).empty().append(link);
     } else {
-      $(element).html(text);
+      $(element).text(text);
     }
   }
 
