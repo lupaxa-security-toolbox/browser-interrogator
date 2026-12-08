@@ -15,12 +15,10 @@ const CONTINENTS = {
   T1: "Tor",
 };
 
-const HEADERS = {
-  "content-type": "application/json; charset=utf-8",
-  "access-control-allow-origin": "*",
-  "access-control-allow-methods": "GET, OPTIONS",
-  "cache-control": "no-store",
-};
+const SITE_ORIGINS = new Set([
+  "https://browserinterrogator.com",
+  "https://www.browserinterrogator.com",
+]);
 
 /**
  * @param {string} ip
@@ -156,21 +154,81 @@ const countryName = (code) => {
   }
 };
 
+/**
+ * The live worker only answers the public site. A local worker also answers
+ * a page served from localhost.
+ *
+ * @param {Request} request
+ * @returns {string}
+ */
+const callerOrigin = (request) => {
+  const origin = request.headers.get("origin");
+  if (origin) return isAllowedCaller(origin, request) ? origin : "";
+  const referer = request.headers.get("referer");
+  if (!referer) return "";
+  try {
+    const refererOrigin = new URL(referer).origin;
+    return isAllowedCaller(refererOrigin, request) ? refererOrigin : "";
+  } catch {
+    return "";
+  }
+};
+
+/**
+ * @param {string} origin
+ * @param {Request} request
+ * @returns {boolean}
+ */
+const isAllowedCaller = (origin, request) => {
+  if (SITE_ORIGINS.has(origin)) return true;
+  if (!isLocalWorker(request)) return false;
+  try {
+    const url = new URL(origin);
+    return url.protocol === "http:" && (url.hostname === "localhost" || url.hostname === "127.0.0.1");
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * @param {Request} request
+ * @returns {boolean}
+ */
+const isLocalWorker = (request) => {
+  const hostname = new URL(request.url).hostname;
+  return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]";
+};
+
+/**
+ * @param {unknown} body
+ * @param {number} status
+ * @param {string} [origin]
+ * @returns {Response}
+ */
+const json = (body, status, origin) => {
+  const headers = {
+    "access-control-allow-methods": "GET, OPTIONS",
+    "cache-control": "no-store",
+    vary: "Origin",
+    "x-content-type-options": "nosniff",
+  };
+  if (origin) headers["access-control-allow-origin"] = origin;
+  if (body !== null) headers["content-type"] = "application/json; charset=utf-8";
+  return new Response(body === null ? null : JSON.stringify(body), { status, headers });
+};
+
 export default {
   /**
    * @param {Request} request
    * @returns {Promise<Response>}
    */
   async fetch(request) {
-    if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: HEADERS });
+    const caller = callerOrigin(request);
+    if (!caller) {
+      return json({ error: "Open this page on browserinterrogator.com." }, 403);
     }
-    if (request.method !== "GET") {
-      return new Response(JSON.stringify({ error: "Method not allowed" }), {
-        status: 405,
-        headers: HEADERS,
-      });
-    }
+    if (request.method === "OPTIONS") return json(null, 204, caller);
+    if (request.method !== "GET") return json({ error: "Method not allowed" }, 405, caller);
 
     const cf = request.cf || {};
     const headerIp = request.headers.get("CF-Connecting-IP") || "";
@@ -234,6 +292,6 @@ export default {
       registration: record,
     };
 
-    return new Response(JSON.stringify(body), { headers: HEADERS });
+    return json(body, 200, caller);
   },
 };

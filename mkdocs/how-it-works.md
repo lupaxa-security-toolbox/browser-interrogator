@@ -11,8 +11,9 @@ account.
 The address lookup goes to a Cloudflare Worker run for this site. That
 one request returns the address, the reverse name, and the registration
 record, and it describes the connection that loaded this page. The Worker
-sends the answer back and does not keep a copy. If that request fails, the
-page falls back to the public lookups below.
+answers only a browser on this website. It sends the answer back and does
+not keep a copy. If that request fails, the page falls back to the public
+lookups below.
 
 One more request goes to a public handshake reader at
 [kittens.sh](https://kittens.sh/). That service finishes the TLS connection

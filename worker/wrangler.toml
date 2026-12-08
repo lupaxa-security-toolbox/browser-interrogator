@@ -1,0 +1,5 @@
+name = "browser-interrogator"
+main = "index.js"
+compatibility_date = "2026-11-04"
+workers_dev = true
+preview_urls = false
